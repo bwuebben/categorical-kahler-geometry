@@ -63,23 +63,185 @@ computation gives $\cD=3.79\ldots>0$, in agreement with
 Theorem~\ref{thm:monotone}.
 \end{proof}
 
-The mechanism is the following. As $z_0\to0$ with $z_1=e^{\ii\epsilon'}$ and
-no arrows on the cohomology, $\Omega_V$ and $\Omega_U$ tend to the Hermitian
-matrices $K_{F^\dagger F}(C_T)$ and $J$, whose phases have the eigenvalues
-$0,\pi$ and $0,-\pi$ respectively, and
-$\cD/\sigma\to\epsilon'\,\tr Y/(1-\tr Y)+\pi\bigl(\tr K_{F^\dagger F}(C_T)_--\tr J_-\bigr)$
-up to terms of order $\epsilon'^2$ ($n_1=1$, $\tr Y<1$). Configurations with
-$\tr J_->\tr K_{F^\dagger F}(C_T)_-$ exist, and then $\cD<0$ for small
-$\epsilon'$. By
+\subsection{The limit of a small charge at the source vertex}\label{sec:smallcharge}
+The state of Proposition~\ref{prop:orderedfailure} belongs to the regime in
+which $z_0$ is small compared with $z_1$. In this regime the dissipation can
+be computed. Recall that $K$, $J$ and $G$ do not depend on the charges and
+that $\tr K+\tr J=N=\tr G$ (Lemma~\ref{lem:energy}).
+
+\begin{proposition}\label{prop:smallcharge}
+Fix the maps $D,A_j$ and the metrics, and let $g_1,\dots,g_{n_1}\geq0$ be the
+eigenvalues of $G$. Let $|z_1|=1$, and let $|z_0|\to0$ with $\alpha_0$ fixed.
+Then the following limits exist, uniformly for $\alpha_1$ in compact subsets
+of $(0,\alpha_0)$, and $\varphi\to\alpha_1$.
+\begin{enumerate}
+\item[(a)] If $J$ is invertible, then
+ $\cD_U\to\sin\alpha_1\,\bigl[\alpha_1\tr J-\pi\tr J_-\bigr]$.
+\item[(b)] If $K$ and $J$ are invertible, then
+ \begin{align*}
+ \cD\ \longrightarrow\ \cD^0:={}&\sin\alpha_1\,
+ \Bigl[\pi\bigl(\tr K_--\tr J_-\bigr)+\sum_kg_k\arg\bigl(e^{\ii\alpha_1}-g_k\bigr)\Bigr]\\
+ \geq{}&\sin\alpha_1\,\Bigl[\alpha_1N-\pi\bigl(\tr J_--\tr K_-\bigr)\Bigr].
+ \end{align*}
+ If the maps $A_j$ are replaced by $\mathsf sA_j$, then
+ $\mathsf s^{-2}\cD^0\to\sin\alpha_1\,[\alpha_1N-\pi(\tr J_--\tr K_-)]$ as
+ $\mathsf s\to0$, uniformly in $\alpha_1$, where $K$, $J$, $N$ are those of
+ $\mathsf s=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The total phase is $\arg(n_0z_0+n_1z_1)\to\alpha_1$. The polar phase, as a
+map from the matrices with positive definite imaginary part to the Hermitian
+matrices with spectrum in $(0,\pi)$, extends continuously to the invertible
+Hermitian matrices, with the value $0$ on the positive and $\pi$ on the
+negative eigenspace: the unitary polar factor is continuous at invertible
+matrices, and its eigenvalues stay in the closed upper half-circle. By
+\eqref{eq:coeff}, $\Omega_V\to K$ and $-\Omega_U\to-J$ as $|z_0|\to0$,
+uniformly in $\alpha_1$. Hence $\Phi_U\to-\pi$ on the negative and $\Phi_U\to0$
+on the positive eigenspace of $J$, and $|\Omega_U|\to|J|$, so that
+\[
+ \cD_U\to\tr J_+\,\alpha_1\sin\alpha_1+\tr J_-\,(-\pi-\alpha_1)\sin(-\pi-\alpha_1)
+ =\sin\alpha_1\,\bigl[\alpha_1\tr J-\pi\tr J_-\bigr].
+\]
+This is (a). In the same way $\Phi_V\to0$ on the positive and $\Phi_V\to\pi$ on
+the negative eigenspace of $K$, and
+$\cD_V\to\sin\alpha_1\,[\alpha_1\tr K_++(\pi-\alpha_1)\tr K_-]$. The matrix
+$\Omega_W=e^{\ii\alpha_1}-G$ is normal with eigenvalues $e^{\ii\alpha_1}-g_k$,
+whose arguments lie in $[\alpha_1,\pi)$, and
+$|e^{\ii\alpha_1}-g_k|\sin\bigl(\arg(e^{\ii\alpha_1}-g_k)-\alpha_1\bigr)
+=\Ima\bigl((e^{\ii\alpha_1}-g_k)e^{-\ii\alpha_1}\bigr)=g_k\sin\alpha_1$; so
+$\cD_W\to\sin\alpha_1\sum_kg_k\bigl(\arg(e^{\ii\alpha_1}-g_k)-\alpha_1\bigr)$.
+Adding the three limits and using
+$\alpha_1(\tr K+\tr J)=\alpha_1N=\alpha_1\sum_kg_k$ gives the formula for
+$\cD^0$, and the inequality follows from
+$\arg(e^{\ii\alpha_1}-g_k)\geq\alpha_1$. Under $A_j\mapsto\mathsf sA_j$ the
+matrices $K$, $J$, $G$ are multiplied by $\mathsf s^2$, and
+$0\leq\arg(e^{\ii\alpha_1}-\mathsf s^2g_k)-\alpha_1
+=\arg(1-\mathsf s^2g_ke^{-\ii\alpha_1})\leq\mathsf s^2g_k/(1-\mathsf s^2g_k)$
+for $\mathsf s^2g_k<1$.
+\end{proof}
+
+Part (a) shows that the range of Theorem~\ref{thm:monotone} cannot be
+enlarged by the argument of Section~\ref{sec:potential}, which treats the
+three blocks separately.
+
+\begin{proposition}\label{prop:blocksharp}
+Let $0<\varphi_0<\pi\kappa_*=\frac\pi2(\sqrt2-1)$. Then there are ordered
+charges with total phase $\varphi_0$, a complex with $n_0=n_1=1$ and $r=2$,
+and a metric with $\cD_U<0$. Consequently the set of all
+$\varphi_0\in(0,\pi)$ such that $\cD_U\geq0$ at every state of every complex
+considered in this paper, for all ordered charges with total phase
+$\varphi_0$, is the interval $[\pi\kappa_*,\pi)$.
+\end{proposition}
+
+\begin{proof}
+By Remark~\ref{rem:constant}(1) there are $0<a<b$ and $w\in\RR^2$ such that
+for $L=\diag(a,b)$ and $E=Lww^{\mathsf T}L$ the matrix $J_L(E)$ satisfies
+$\pi\tr J_L(E)_->\varphi_0\tr J_L(E)$; it has a negative eigenvalue and a
+positive trace, so it is invertible. Let $V=\CC^3$, $U=\CC^2$, $W=\CC$ with
+the standard metrics, $D=(0\mid L^{1/2})$, and one arrow
+$A=(0,\sqrt a\,w_1,\sqrt b\,w_2)$. Then $DCD^\dagger=E$ and $J=J_L(E)$. Fix
+$\alpha_0\in(\varphi_0,\pi)$ and a compact interval $I\subset(0,\alpha_0)$
+that contains $\varphi_0$ in its interior and on which
+$\alpha_1\tr J-\pi\tr J_-<0$. By
+Proposition~\ref{prop:smallcharge}(a), $\cD_U<0$ for $|z_1|=1$,
+$\alpha_1\in I$ and $|z_0|$ small; the total phase is continuous in
+$\alpha_1$ and tends to $\alpha_1$ uniformly on $I$, so by the intermediate
+value theorem it takes the value $\varphi_0$ for some $\alpha_1\in I$. The
+charges are ordered because $\alpha_0>\alpha_1$. For
+$\varphi_0\geq\pi\kappa_*$ and ordered charges, $\cD_U\geq0$ by
+Proposition~\ref{prop:degreeone} and Theorem~\ref{thm:kernel}.
+\end{proof}
+
+The blocks of degree zero compensate a negative block of degree one on a
+part of this range, but not on all of it. For $a,t>0$ put
+\[
+ \upsilon(a,t)=\frac{-\lambda_{\min}\begin{pmatrix}\mathsf m(a)&\sqrt t\,\eta(a)\\
+ \sqrt t\,\eta(a)&t\end{pmatrix}}{\mathsf m(a)+t+ae^{-a}},
+\]
+with $\eta$ and $\mathsf m$ as in Lemma~\ref{lem:mformula}. The determinant of
+the matrix is $t(\mathsf m(a)-\eta(a)^2)=-te^{-a}(a-1+e^{-a})<0$, so
+$\upsilon(a,t)>0$.
+
+\begin{proposition}\label{prop:failurerange}
+One has $\pi\,\upsilon(0.8457,\,0.3639)>0.2259$. For every
+$\varphi_0\in(0,\,0.2259]$ there are ordered charges with total phase
+$\varphi_0$, a complex with $n_0=n_1=1$, $r=2$, two arrows and stable
+cohomology, and a metric at which $\cD<0$.
+\end{proposition}
+
+\begin{proof}
+Let $V=\CC^3$, $U=\CC^2$, $W=\CC$ with the standard metrics and, for
+$b>a>0$, $t>0$ and $\mathsf x>0$,
+\[
+ D=\begin{pmatrix}0&\sqrt a&0\\0&0&\sqrt b\end{pmatrix},\qquad
+ A_1=(\mathsf x,0,0),\qquad A_2=(0,\sqrt a,\sqrt{tb}).
+\]
+The cohomology representation is the nonzero map $\mathsf x:\CC\to\CC$
+together with the zero map, which is stable. Here $B=\diag(0,a,b)$,
+$L=\diag(a,b)$ and $C=\diag(\mathsf x^2)\oplus cc^{\mathsf T}$ with
+$c=(\sqrt a,\sqrt{tb})$. By \eqref{eq:J} and \eqref{eq:schurform}, with
+$\mathsf e(x,y)=\int_0^1e^{-(1-s)x-sy}ds=(e^{-x}-e^{-y})/(y-x)$ and
+$(\ell_1,\ell_2)=(a,b)$,
+\[
+ K=\mathsf x^2\oplus\bigl[c_ic_k\,\mathsf e(\ell_i,\ell_k)\bigr],\qquad
+ J=\Bigl[c_ic_k\,\frac{\mathsf m(\ell_i,\ell_k)}{\sqrt{\ell_i\ell_k}}\Bigr].
+\]
+The determinant of the second block of $K$ is
+$atb\,(e^{-a-b}-\mathsf e(a,b)^2)<0$, so $K$ is invertible with one negative
+eigenvalue. As $b\to\infty$,
+\[
+ J\to\begin{pmatrix}\mathsf m(a)&\sqrt t\,\eta(a)\\\sqrt t\,\eta(a)&t\end{pmatrix},\qquad
+ \bigl[c_ic_k\,\mathsf e(\ell_i,\ell_k)\bigr]\to\begin{pmatrix}ae^{-a}&0\\0&0\end{pmatrix},
+\]
+because $\mathsf m(a,b)\to\eta(a)$, $\mathsf m(b)\to1$,
+$\sqrt{atb}\,\mathsf e(a,b)\to0$ and $tbe^{-b}\to0$. Hence $J$ is invertible
+for large $b$, $\tr K_-\to0$, $\tr K\to\mathsf x^2+ae^{-a}$, and
+\[
+ \frac{\tr J_--\tr K_-}N\ \longrightarrow\ \upsilon(a,t)
+ \qquad\text{as }b\to\infty\text{ and then }\mathsf x\to0 .
+\]
+Let $(a,t)=(0.8457,0.3639)$ and $0<\varphi_0<\pi\upsilon(a,t)$; the
+enclosure $\upsilon(a,t)\in[0.0719313551\pm10^{-10}]$ was computed with interval
+arithmetic.\footnote{The program \texttt{prop\_10\_5\_failure\_range.py}
+and its output accompany this paper as supplementary files.} Choose $b$ and $\mathsf x$ with
+$\pi(\tr J_--\tr K_-)>\varphi_0N$. By
+Proposition~\ref{prop:smallcharge}(b), applied to the maps
+$D,\mathsf sA_1,\mathsf sA_2$, there are $\mathsf s>0$ and a compact interval
+$I$ containing $\varphi_0$ in its interior with $\cD^0<0$ for $\alpha_1\in I$.
+Fix $\alpha_0\in(\sup I,\pi)$. Then $\cD<0$ for $|z_1|=1$, $\alpha_1\in I$ and
+$|z_0|$ small, and as in the proof of Proposition~\ref{prop:blocksharp} the
+total phase takes the value $\varphi_0$ for some $\alpha_1\in I$.
+\end{proof}
+
+Let $\Phi_*$ be the infimum of the numbers $\varphi_1$ such that for all
+ordered charges with total phase $\varphi\geq\varphi_1$ the dissipation is
+nonnegative at every state of every complex considered in this paper. By
+Theorem~\ref{thm:monotone} and the construction in
+Proposition~\ref{prop:failurerange}, which applies for every
+$0<\varphi_0<\pi\upsilon(0.8457,0.3639)$,
+\[
+ 0.2259<\pi\upsilon(0.8457,0.3639)\leq\Phi_*\leq\frac\pi2(\sqrt2-1).
+\]
+Define $\upsilon_*$ as the supremum of $(\tr J_--\tr K_-)/N$ over states
+with $N>0$ and invertible $K,J$. Proposition~\ref{prop:smallcharge}(b)
+shows that $\cD^0$ is nonnegative for every such state if and only if
+$\alpha_1\geq\pi\upsilon_*$: scaling all arrows to zero detects any strict
+violation. The argument of Proposition~\ref{prop:failurerange} also gives
+$\Phi_*\geq\pi\upsilon_*$. The family used there gives
+$\upsilon_*\geq\upsilon(0.8457,0.3639)$. By
 Theorems~\ref{thm:cancellation} and~\ref{thm:convergence} the failure of
 monotonicity of the potential does not affect the long-time behaviour.
 
 \subsection{Questions}
 We collect the questions left open.
 \begin{enumerate}
+\item Determine the number $\Phi_*$ of Section~\ref{sec:smallcharge}. Is
+ $\Phi_*=\pi\upsilon_*$, and is $\upsilon_*=\sup_{a,t}\upsilon(a,t)$?
 \item Determine the set of charges for which $\cD\geq0$ at every state. It
  contains the admissible charges, and by
- Proposition~\ref{prop:orderedfailure} it does not contain all ordered
+ Propositions~\ref{prop:orderedfailure} and~\ref{prop:failurerange} it does not contain all ordered
  charges when $r\geq2$.
 \item For semistable cohomology that is not polystable, does the bounded
  factor between the induced metrics and the asymptotic solutions of

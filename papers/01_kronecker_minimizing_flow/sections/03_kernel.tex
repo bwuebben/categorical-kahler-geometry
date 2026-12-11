@@ -6,17 +6,28 @@ For a Hermitian $r\times r$ matrix $L>0$ and a Hermitian matrix $E\geq0$ put
 \]
 as in \eqref{eq:J}. This Hermitian matrix is in general indefinite
 (Remark~\ref{rem:indefinite}). Recall that $M_\pm\geq0$ denote the positive
-and negative parts of a Hermitian matrix $M=M_+-M_-$, $M_+M_-=0$.
+and negative parts of a Hermitian matrix $M=M_+-M_-$, $M_+M_-=0$. Throughout
+the paper
+\[
+ \kappa_*=\frac{\sqrt2-1}2=0.2071\ldots
+\]
 
 \begin{theorem}[Trace inequality]\label{thm:kernel}
 For all Hermitian $L>0$ and $E\geq0$,
 \[
- \tr J_L(E)_-\leq\frac13\,\tr J_L(E).
+ \tr J_L(E)_-\leq\frac{\sqrt2-1}2\,\tr J_L(E),
 \]
-In particular $\tr J_L(E)\geq0$, and
-$\tr J_L(E)_-\leq\frac14\tr J_L(E)_+$.
+with equality only for $E=0$, and the constant $\frac{\sqrt2-1}2$ is the best
+possible. In particular $\tr J_L(E)\geq0$, and
+$\tr J_L(E)_-\leq(3-2\sqrt2)\tr J_L(E)_+$.
 \end{theorem}
 
+The proof occupies this section. It has three steps: a reduction to a Schur
+multiplier, an explicit way of writing that multiplier as a difference of two
+positive semidefinite kernels, and an inequality in one real variable, part
+of which is verified with interval arithmetic.
+
+\subsection{Reduction to a Schur multiplier}
 Diagonalize $L=\diag(\ell_1,\dots,\ell_r)$ with $\ell_i>0$. Then
 $J_L(E)_{ik}=\mathsf j(\ell_i,\ell_k)E_{ik}$, where
 \[
@@ -53,47 +64,283 @@ $e^{-a}-e^{-b}=\eta(b)-\eta(a)$. The diagonal value is the limit $b\to a$,
 and it is positive because its derivative is $ae^{-a}$.
 \end{proof}
 
+We write $\mathsf m(a)=\mathsf m(a,a)$.
 
-\begin{proof}[Proof of Theorem~\ref{thm:kernel}]
-For $a>0$ and $s\in I=[0,1/2]$, put
+\subsection{Two identities}
+Throughout this construction $L^2[0,1]$ is the real Hilbert space. Its real Gram matrices are positive semidefinite also on complex vectors. Let $\mathbf 1$ be the constant function, $\mathsf u(x)=x$,
+$f_a(x)=ae^{-ax}$ for $a>0$, and let $\mathsf T$ be the integral operator
+with kernel $\mathbf 1_{\{x+y>1\}}$. For $a>0$ put
 \[
- F_a(s)=\int_0^s e^{-ax}\,dx,\qquad A_a=F_a(1/2),\qquad V_a(s)=e^{-a(1-s)}.
+ \eta(a)=\inner{f_a}{\mathbf 1}=1-e^{-a},\qquad
+ \mu(a)=\inner{f_a}{\mathsf u}=\frac{\mathsf m(a)}a,\qquad
+ \phi_a=f_a-2\mu(a)\,\mathbf 1 .
 \]
-Splitting the triangle $x+y\leq1$ at $x=1/2$ and $y=1/2$ gives
+
+\begin{lemma}\label{lem:Tidentity}
+For all $a,b>0$,
+$\mathsf m(a,b)=\eta(a)\eta(b)-2\mu(a)\mu(b)-\inner{\phi_a}{\mathsf T\phi_b}$.
+\end{lemma}
+
+\begin{proof}
+The kernel $\mathbf 1_{\{x+y\leq1\}}$ is $1-\mathbf 1_{\{x+y>1\}}$, so
+$\mathsf m(a,b)=\inner{f_a}{\mathbf 1}\inner{\mathbf 1}{f_b}-\inner{f_a}{\mathsf Tf_b}$.
+Further $(\mathsf T\mathbf 1)(x)=\int_{1-x}^1dy=x$, that is
+$\mathsf T\mathbf 1=\mathsf u$, and $\inner{\mathbf 1}{\mathsf T\mathbf 1}=\frac12$.
+Hence
+$\inner{\phi_a}{\mathsf T\phi_b}=\inner{f_a}{\mathsf Tf_b}
+-2\mu(b)\inner{f_a}{\mathsf u}-2\mu(a)\inner{\mathsf u}{f_b}+2\mu(a)\mu(b)
+=\inner{f_a}{\mathsf Tf_b}-2\mu(a)\mu(b)$.
+\end{proof}
+
+For $\phi\in L^2[0,1]$ and $0\leq s\leq\frac12$ put
 \[
- \mathsf j(a,b)=A_a A_b+\int_I (F_a V_b+V_a F_b)\,ds .
+ h_\phi(s)=\phi(1-s),\qquad H_\phi(s)=\int_s^{1/2}\phi(x)\,dx,\qquad
+ h^0_\phi=\int_{1/2}^1\phi(x)\,dx .
 \]
-Write $\mathsf j=P-Q$, where
+
+\begin{lemma}\label{lem:half}
+For $\phi,\psi\in L^2[0,1]$,
+$\inner\phi{\mathsf T\psi}=\mathcal T^{\mathrm I}(\phi,\psi)-\mathcal T^{\mathrm{II}}(\phi,\psi)$
+with the positive semidefinite symmetric bilinear forms
 \begin{align*}
- P(a,b)&=A_a A_b+\tfrac23\int_I(F_a+\tfrac34 V_a)(F_b+\tfrac34 V_b)\,ds,\\
- Q(a,b)&=\tfrac23\int_I(F_a-\tfrac34 V_a)(F_b-\tfrac34 V_b)\,ds .
+ \mathcal T^{\mathrm I}(\phi,\psi)&=h^0_\phi h^0_\psi
+ +\frac12\int_0^{1/2}(H_\phi+h_\phi)(H_\psi+h_\psi)\,ds,\\
+ \mathcal T^{\mathrm{II}}(\phi,\psi)&=\frac12\int_0^{1/2}(H_\phi-h_\phi)(H_\psi-h_\psi)\,ds .
 \end{align*}
-Both kernels are positive semidefinite. Fix $a$ and suppress the subscript.
-Since $s\leq1-s$, we have $sV(s)\leq F(s)\leq A$. Moreover $V^2$ is
-increasing on $I$, so $\int_I sV^2\geq\tfrac14\int_I V^2$ by the integral
-Chebyshev inequality. Consequently
+\end{lemma}
+
+\begin{proof}
+Up to a set of measure zero, the set $\{x+y>1\}\subset[0,1]^2$ is the
+disjoint union of the square $[\frac12,1]^2$ and of the two sets
+$\{y>\frac12,\ 1-y<x<\frac12\}$ and $\{x>\frac12,\ 1-x<y<\frac12\}$; it
+contains no point with $x,y<\frac12$. Hence, with the substitutions $s=1-y$
+and $s=1-x$,
+\begin{align*}
+ \inner\phi{\mathsf T\psi}&=h^0_\phi h^0_\psi
+ +\int_{1/2}^1\!\psi(y)\!\int_{1-y}^{1/2}\!\phi(x)\,dx\,dy
+ +\int_{1/2}^1\!\phi(x)\!\int_{1-x}^{1/2}\!\psi(y)\,dy\,dx\\
+ &=h^0_\phi h^0_\psi+\int_0^{1/2}\bigl(h_\psi H_\phi+h_\phi H_\psi\bigr)ds,
+\end{align*}
+and
+$h_\psi H_\phi+h_\phi H_\psi=\frac12(H_\phi+h_\phi)(H_\psi+h_\psi)
+-\frac12(H_\phi-h_\phi)(H_\psi-h_\psi)$.
+\end{proof}
+
+\subsection{A difference of two positive semidefinite kernels}
+Define two functions on $(0,\infty)$,
 \[
- Q(a,a)=\tfrac23\int_I F^2-\int_I FV+\tfrac38\int_I V^2
- \leq \tfrac13 A^2+\tfrac12\int_I FV
- \leq \tfrac13\mathsf j(a,a).
+ \mathsf p=\eta-(2-\sqrt2)\,\mu,\qquad\mathsf c=(2+\sqrt2)\,\mu-\eta ,
 \]
-Evaluate $P,Q$ at the eigenvalues of $L$. By the Schur product theorem,
-$E\circ P$ and $E\circ Q$ are positive semidefinite. For the negative
-spectral projection $\Pi$ of $J=E\circ P-E\circ Q$, this gives
+and two kernels,
 \[
- \tr J_-=-\tr(\Pi J)\leq\tr(E\circ Q)
- \leq\tfrac13\sum_i E_{ii}\mathsf j(\ell_i,\ell_i)=\tfrac13\tr J .
+ \mathsf m^{\mathrm I}(a,b)=(1+\kappa_*)\,\mathsf p(a)\mathsf p(b)
+ +\mathcal T^{\mathrm{II}}(\phi_a,\phi_b),\qquad
+ \mathsf m^{\mathrm{II}}(a,b)=\kappa_*\,\mathsf c(a)\mathsf c(b)
+ +\mathcal T^{\mathrm I}(\phi_a,\phi_b).
 \]
-The second bound follows on substituting $\tr J=\tr J_+-\tr J_-$.
+
+\begin{proposition}\label{prop:schurbound}
+One has $\mathsf m=\mathsf m^{\mathrm I}-\mathsf m^{\mathrm{II}}$, and for any
+points $\ell_1,\dots,\ell_r>0$ the matrices
+$\mathsf M^{\mathrm I}=[\mathsf m^{\mathrm I}(\ell_i,\ell_k)]$ and
+$\mathsf M^{\mathrm{II}}=[\mathsf m^{\mathrm{II}}(\ell_i,\ell_k)]$ are positive
+semidefinite. Consequently, for all $L>0$ and $E\geq0$,
+\begin{equation}\label{eq:schurbound}
+ \tr J_L(E)_-\leq\sum_i\mathsf m^{\mathrm{II}}(\ell_i,\ell_i)S_{ii}
+ \leq\max_i\mathsf r(\ell_i)\cdot\tr J_L(E),\qquad
+ \mathsf r(a)=\frac{\mathsf m^{\mathrm{II}}(a,a)}{\mathsf m(a)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:Tidentity} and~\ref{lem:half},
+$\mathsf m(a,b)=\eta(a)\eta(b)-2\mu(a)\mu(b)
+-\mathcal T^{\mathrm I}(\phi_a,\phi_b)+\mathcal T^{\mathrm{II}}(\phi_a,\phi_b)$,
+so the identity is equivalent to
+\[
+ \eta(a)\eta(b)-2\mu(a)\mu(b)
+ =(1+\kappa_*)\,\mathsf p(a)\mathsf p(b)-\kappa_*\,\mathsf c(a)\mathsf c(b).
+\]
+On the right the coefficient of $\eta(a)\eta(b)$ is $(1+\kappa_*)-\kappa_*=1$;
+the coefficient of $\eta(a)\mu(b)$ is
+$-(1+\kappa_*)(2-\sqrt2)+\kappa_*(2+\sqrt2)=0$, because
+$(\sqrt2+1)(2-\sqrt2)=\sqrt2=(\sqrt2-1)(2+\sqrt2)$; and the coefficient of
+$\mu(a)\mu(b)$ is
+$(1+\kappa_*)(2-\sqrt2)^2-\kappa_*(2+\sqrt2)^2
+=(\sqrt2+1)(3-2\sqrt2)-(\sqrt2-1)(3+2\sqrt2)=-2$. Both kernels are sums of a
+nonnegative multiple of a kernel $f(a)f(b)$ and of a Gram kernel of a positive
+semidefinite form, so the matrices are positive semidefinite. By
+\eqref{eq:schurform},
+$J_L(E)=S\circ\mathsf M^{\mathrm I}-S\circ\mathsf M^{\mathrm{II}}$, and both
+terms are positive semidefinite by the Schur product theorem
+\cite[Section~7.5]{hj13}. Hence $J_L(E)\geq-S\circ\mathsf M^{\mathrm{II}}$,
+and since $\tr M_-=\max_{0\leq\Pi\leq\id}(-\tr(M\Pi))$ for Hermitian $M$,
+\[
+ \tr J_L(E)_-\leq\tr(S\circ\mathsf M^{\mathrm{II}})
+ =\sum_i\mathsf m^{\mathrm{II}}(\ell_i,\ell_i)S_{ii}
+ \leq\max_i\mathsf r(\ell_i)\sum_i\mathsf m(\ell_i)S_{ii}
+ =\max_i\mathsf r(\ell_i)\,\tr J_L(E).\qedhere
+\]
+\end{proof}
+
+The matrices $\mathsf M^{\mathrm I}$, $\mathsf M^{\mathrm{II}}$ are not the
+positive and negative parts of $\mathsf M$: their product need not vanish.
+The pair $\mathsf p,\mathsf c$ is obtained from $\eta,\sqrt2\mu$ by a
+hyperbolic rotation, which is chosen so that the bound \eqref{eq:schurbound}
+is sharp for the pair of points of Remark~\ref{rem:constant}.
+
+\subsection{The inequality in one variable}
+By the definitions,
+\begin{equation}\label{eq:Wdef}
+ \mathsf m^{\mathrm{II}}(a,a)=\kappa_*\,\mathsf c(a)^2+\mathsf n(a),\qquad
+ \mathsf n(a)=\Bigl(\int_{1/2}^1\phi_a\Bigr)^2+\frac12\int_0^{1/2}(H_a+h_a)^2\,ds ,
+\end{equation}
+with $h_a=h_{\phi_a}$ and $H_a=H_{\phi_a}$. Put
+$\mathsf v(a)=\mathsf m(a)-\mathsf c(a)^2$.
+
+\begin{lemma}\label{lem:onevariable}
+$\mathsf n(a)<\kappa_*\,\mathsf v(a)$ for all $a>0$. Equivalently,
+$\mathsf r(a)<\kappa_*$ for all $a>0$.
+\end{lemma}
+
+Theorem~\ref{thm:kernel} follows from Proposition~\ref{prop:schurbound},
+Lemma~\ref{lem:onevariable} and Remark~\ref{rem:constant}: if $E\ne0$, then
+$S\ne0$ and $\tr J_L(E)>0$ by \eqref{eq:schurform}, and the maximum in
+\eqref{eq:schurbound} is over finitely many points; the last inequality of
+the theorem is the first one rewritten with $\tr J=\tr J_+-\tr J_-$, since
+$\kappa_*/(1+\kappa_*)=3-2\sqrt2$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:onevariable}]
+Write $e=e^{-a}$, $q=e^{-a/2}$ and $\alpha=2\mu$ (these letters have this
+meaning in this proof only). Then $\eta=1-e$, $\mathsf m=1-(1+a)e$,
+$\phi_a(x)=ae^{-ax}-\alpha$, and for $0\leq s\leq\frac12$
+\begin{equation}\label{eq:hH}
+ h_a(s)=ae\,e^{as}-\alpha,\qquad H_a(s)=e^{-as}-q-\alpha(\tfrac12-s),\qquad
+ \int_{1/2}^1\phi_a=q-e-\mu ,
+\end{equation}
+so that
+\begin{equation}\label{eq:bdef}
+ H_a(s)+h_a(s)=e^{-as}+\mathsf b(s),\qquad
+ \mathsf b(s)=ae\,e^{as}+\alpha s-q-\tfrac32\alpha .
+\end{equation}
+
+\emph{The range $a\geq20$.} Expanding the square,
+$\mathsf v=\mathsf m-\eta^2+2(2+\sqrt2)\eta\mu-(2+\sqrt2)^2\mu^2$. Here
+$\mathsf m-\eta^2=-(a-1)e-e^2\geq-ae$; further
+$\eta\mathsf m=(1-e)(1-(1+a)e)\geq1-(a+2)e$, so $\eta\mu\geq(1-(a+2)e)/a$; and
+$\mu\leq1/a$. The functions $(a+2)e^{-a}$ and $a^2e^{-a}$ decrease for
+$a\geq2$, so for $a\geq20$ we have $(a+2)e\leq22e^{-20}<5\cdot10^{-8}$ and
+$ae\leq400e^{-20}/a<10^{-6}/a$. With $2(2+\sqrt2)>6.828$ and
+$(2+\sqrt2)^2<11.66$,
+\[
+ \mathsf v(a)\geq\frac1a\Bigl(6.828\,(1-5\cdot10^{-8})-\frac{11.66}{20}-10^{-6}\Bigr)
+ >\frac{6.24}a,\qquad\kappa_*\,\mathsf v(a)>\frac{1.292}a .
+\]
+In \eqref{eq:hH}, $0\leq q-e\leq q$ and $0\leq\mu\leq1/a$, and
+$aq\leq20e^{-10}<10^{-3}$ because $ae^{-a/2}$ decreases for $a\geq2$; so
+$|\int_{1/2}^1\phi_a|\leq\max(q,1/a)=1/a$. In \eqref{eq:bdef}, for
+$0\leq s\leq\frac12$ we have $0<ae\,e^{as}\leq aq$ and
+$0\leq\alpha s\leq\alpha/2$, so $-q-\frac32\alpha\leq\mathsf b\leq aq$. Since
+$\alpha\leq2/a$ and $a^2q\leq400e^{-10}<0.02$ (the function $a^2e^{-a/2}$ decreases
+for $a\geq4$), this gives
+$|\mathsf b|\leq q+3/a\leq3.001/a$. Hence
+$\int_0^{1/2}(H_a+h_a)^2\leq\int_0^{1/2}e^{-2as}ds
++\frac{2\cdot3.001}a\int_0^{1/2}e^{-as}ds+\frac{3.001^2}{2a^2}
+\leq\frac1{2a}+\frac{2\cdot3.001+3.001^2/2}{a^2}$, and
+\[
+ \mathsf n(a)\leq\frac1{a^2}+\frac1{4a}+\frac{3.001+3.001^2/4}{a^2}
+ \leq\frac1a\Bigl(\frac14+\frac{6.2526}{20}\Bigr)<\frac{0.563}a<\kappa_*\,\mathsf v(a).
+\]
+Here $6.2526\geq1+3.001+3.001^2/4$ includes the first summand.
+
+\emph{The range $0<a\leq\frac14$.} For $0<a\leq1$ the series
+$\mathsf m=\sum_{n\geq2}(-1)^n\frac{n-1}{n!}a^n$ and
+$\eta=\sum_{n\geq1}(-1)^{n-1}\frac{a^n}{n!}$ are alternating with decreasing
+terms, so
+\begin{equation}\label{eq:smalla}
+ \tfrac{a^2}2-\tfrac{a^3}3\leq\mathsf m\leq\tfrac{a^2}2-\tfrac{a^3}3+\tfrac{a^4}8,\qquad
+ a-\tfrac{2a^2}3\leq\alpha\leq a-\tfrac{2a^2}3+\tfrac{a^3}4,\qquad
+ a-\tfrac{a^2}2\leq\eta\leq a-\tfrac{a^2}2+\tfrac{a^3}6 .
+\end{equation}
+With $\mu=\alpha/2$ this gives
+\[
+ \mathsf c\leq(2+\sqrt2)\bigl(\tfrac a2-\tfrac{a^2}3+\tfrac{a^3}8\bigr)-a+\tfrac{a^2}2
+ =\tfrac a{\sqrt2}-c_2a^2+c_3a^3,\qquad
+ c_2=\tfrac{1+2\sqrt2}6,\quad c_3=\tfrac{2+\sqrt2}8,
+\]
+and $\mathsf c\geq\frac a{\sqrt2}-c_2a^2-\frac{a^3}6>0$ for $a\leq\frac14$.
+Squaring the upper bound and dropping the negative term $-2c_2c_3a^5$,
+$\mathsf c^2\leq\frac{a^2}2-\sqrt2c_2a^3+(c_2^2+\sqrt2c_3)a^4+c_3^2a^6$, hence
+\[
+ \mathsf v\geq a^3\Bigl(\sqrt2c_2-\tfrac13-(c_2^2+\sqrt2c_3)\,a-c_3^2a^3\Bigr)
+ \geq0.31\,a^3\qquad(0<a\leq\tfrac14):
+\]
+the bracket is $0.56903\ldots-1.01068\ldots a-0.18213\ldots a^3$, which
+decreases in $a$ and equals $0.3135\ldots$ at $a=\frac14$. So
+$\kappa_*\,\mathsf v\geq0.0642\,a^3$. For $0\leq x\leq1$,
+$a(1-ax)\leq ae^{-ax}\leq a(1-ax+\frac{a^2x^2}2)$; with \eqref{eq:smalla},
+\[
+ a^2(\tfrac23-x)-\tfrac{a^3}4\leq\phi_a(x)\leq a^2(\tfrac23-x)+\tfrac{a^3x^2}2 .
+\]
+On $[\frac12,1]$ this gives
+$-\frac{a^2}3-\frac{a^3}4\leq\phi_a\leq\frac{a^2}6+\frac{a^3}2\leq\frac{7a^2}{24}$,
+so $|\phi_a|\leq\frac{a^2}3(1+\frac{3a}4)$ there; hence
+$|h_a|\leq\frac{a^2}3(1+\frac{3a}4)$ and
+$|\int_{1/2}^1\phi_a|\leq\frac{a^2}6(1+\frac{3a}4)$. On $[0,\frac12]$ it gives
+$\phi_a\geq\frac{a^2}6-\frac{a^3}4>0$ and
+$\phi_a\leq a^2(\frac23-x)+\frac{a^3}8$, so
+$0\leq H_a(s)\leq\int_0^{1/2}\phi_a\leq\frac{5a^2}{24}+\frac{a^3}{16}$.
+Therefore $|H_a+h_a|\leq\frac{13a^2}{24}(1+\frac{15a}{26})$ and
+\[
+ \mathsf n(a)\leq a^4\Bigl[\tfrac1{36}\bigl(1+\tfrac{3a}4\bigr)^2
+ +\tfrac14\bigl(\tfrac{13}{24}\bigr)^2\bigl(1+\tfrac{15a}{26}\bigr)^2\Bigr]
+ \leq0.0339\,a^3<\kappa_*\,\mathsf v(a)\qquad(0<a\leq\tfrac14).
+\]
+
+\emph{The range $\frac14\leq a\leq20$.} By \eqref{eq:bdef}, with
+$\mathsf A=q+\frac32\alpha$,
+\begin{align*}
+ \int_0^{1/2}(H_a+h_a)^2ds={}&\frac{1-e}{2a}+\frac{ae(1-e)}2+\frac{\alpha^2}{24}
+ +\frac{\mathsf A^2}2+ae+\frac{2\alpha\bigl(1-(1+\frac a2)q\bigr)}{a^2}
+ -\frac{2\mathsf A(1-q)}a\\
+ &+\frac{2\alpha\bigl(q(\frac a2-1)+e\bigr)}a-2\mathsf A(q-e)-\frac{\mathsf A\alpha}4 ;
+\end{align*}
+the terms are the integrals of the squares of $e^{-as}$, $ae\,e^{as}$,
+$\alpha s$, $-\mathsf A$ and of their six double products. So by
+\eqref{eq:Wdef} and \eqref{eq:hH} the quantity
+$\kappa_*\,\mathsf v(a)-\mathsf n(a)$ is an explicit elementary function of
+$a$. Its positivity on $[\frac14,20]$ was verified with interval arithmetic:
+the interval is covered without gaps by $2490$ closed subintervals, obtained
+by bisection, and on each of them an enclosure of the range of this function,
+computed with $160$ bits of precision, is positive.\footnote{The enclosures
+were computed with the ball arithmetic of Arb \cite{joh17}. The program and
+its output accompany this paper as supplementary files
+(\texttt{lemma\_3\_6\_interval\_check.py}); it also encloses the decimal
+constants used in the two other ranges.}
 \end{proof}
 
 \begin{remark}\label{rem:constant}
-Every constant valid in Theorem~\ref{thm:kernel} is at least $(\sqrt2-1)/2$.
-In \eqref{eq:schurform} take $L=\diag(a,b)$ and $S=ww^\dagger$ with
-$w=(a^{-1},2^{-1/2})$. First let $b\to\infty$, then $a\to0$.
-Lemma~\ref{lem:mformula} gives a limiting matrix with diagonal entries
-$1/2$ and off-diagonal entries $2^{-1/2}$. Its eigenvalues are
-$1/2\pm2^{-1/2}$ and its trace is one.
+(1) The constant of Theorem~\ref{thm:kernel} is the best possible. Take
+$L=\diag(a,b)$ and $S=ww^\dagger$ with $w=(a^{-1},2^{-1/2})$: by
+Lemma~\ref{lem:mformula},
+$J_L(E)\to\left(\begin{smallmatrix}1/2&2^{-1/2}\\2^{-1/2}&1/2\end{smallmatrix}\right)$
+as $a\to0$ and $b\to\infty$, with eigenvalues $\frac12\pm2^{-1/2}$, so that
+$\tr J_L(E)_-/\tr J_L(E)\to\frac{\sqrt2-1}2$.
+
+(2) For each finite $a>0$ the bound $\mathsf r(a)<\kappa_*$ is strict
+by Lemma~\ref{lem:onevariable}. Continuity therefore gives a smaller
+constant in \eqref{eq:schurbound} when the spectrum of $L$ lies in a fixed
+compact subset of $(0,\infty)$.
+
+(3) For a given finite set of points the best constant in
+$\tr(S\circ\mathsf M)_-\leq\kappa\,\tr(S\circ\mathsf M)$, $S\geq0$, is by
+semidefinite duality the least $\kappa$ for which
+$\mathsf M=\mathsf N^{\mathrm I}-\mathsf N^{\mathrm{II}}$ with positive
+semidefinite matrices and $\mathsf N^{\mathrm{II}}_{ii}\leq\kappa\,\mathsf m(\ell_i)$.
+In numerical solutions of this problem, which are not used in any proof, it
+was equal to its value for the least and the greatest point alone,
+$\frac12\bigl(\mathsf m(a,b)/\sqrt{\mathsf m(a)\mathsf m(b)}-1\bigr)$ with
+$a=\min\ell_i$, $b=\max\ell_i$. We do not know a proof.
 \end{remark}
 
 \begin{remark}\label{rem:indefinite}

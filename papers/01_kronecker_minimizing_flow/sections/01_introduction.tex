@@ -163,7 +163,7 @@ the \emph{arrow energy}; it is the term of $-\cS_{\CC}$, see
 For all charges in the upper half-plane, along the phase flow
 \[
  \frac{dN}{dt}\leq-\rho N+n_1M_1,\qquad
- \rho=\pi-\max\bigl\{\arg z_0,\tfrac\pi3\bigr\}>0,
+ \rho=\pi-\max\bigl\{\arg z_0,\tfrac\pi2(\sqrt2-1)\bigr\}>0,
 \]
 with $M_1=\max\{\pi\max(\Rea z_1,0),\,2\Ima z_1\}$. Hence
 $N(t)\leq\max\{N(0),n_1M_1/\rho\}$ for all $t\geq0$, and
@@ -184,7 +184,7 @@ The following hold.
 \item[(i)] Let $L>0$ and $E\geq0$ be Hermitian matrices, and let $J_L(E)$ be
  the integral of $e^{-xL}Ee^{-yL}$ over the simplex $x,y\geq0$, $x+y\leq1$.
  Then the negative part of the Hermitian matrix $J_L(E)$ satisfies
- $\tr J_L(E)_-\leq\frac13\tr J_L(E)$.
+ $\tr J_L(E)_-\leq\frac{\sqrt2-1}2\tr J_L(E)$, with optimal constant.
 \item[(ii)] Let $\Omega',\Omega''$ be matrices with the same positive
  definite imaginary part and $\Phi',\Phi''$ the arguments of the unitary
  factors in their polar decompositions, with spectrum in $(0,\pi)$. Then
@@ -198,9 +198,11 @@ of $L$ the matrix
 $J_L(E)$ is the entrywise product of $E$ with the matrix of second divided
 differences of $e^{-x}$ at the points $\ell_i,0,\ell_k$; this matrix need not be
 positive semidefinite, and (i) says that the negative part of the product
-carries at most one third of the trace. Splitting the integration simplex
-at its midpoints writes the kernel as a difference of two positive
-semidefinite kernels. A diagonal bound on the second kernel proves (i).
+carries at most $(\sqrt2-1)/2$ of the trace. A decomposition into positive
+kernels reduces the estimate to an inequality in one real variable.
+Section~\ref{sec:kernel} proves it by endpoint estimates and interval
+arithmetic on a compact interval. Two eigenvalues of $L$ approaching opposite
+ends of $(0,\infty)$ give the optimal constant.
 Statement (ii)
 says that minus the argument of the polar factor is a strictly monotone
 operator, in the sense of Minty \cite{min62}, on the Hermitian matrices with
@@ -239,18 +241,18 @@ $n_0=n_1$,
 with the determinants of the Gram matrices in fixed reference bases.
 
 \begin{theorem}[Lyapunov function]\label{thm:introE}
-Let the charges be ordered, and suppose that $\varphi\geq\frac\pi3$ or
+Let the charges be ordered, and suppose that $\varphi\geq\frac\pi2(\sqrt2-1)$ or
 $r=1$. Then the phase potential is strictly decreasing along the phase flow.
 For the symmetric charges and $n_0=n_1$,
 \[
- -\frac{d\cK}{dt}\ \geq\ \frac\pi6\tr J_L(DCD^\dagger)+\frac\pi2\tr e^{-L}>0,
+ -\frac{d\cK}{dt}\ \geq\ \frac\pi2(2-\sqrt2)\tr J_L(DCD^\dagger)+\frac\pi2\tr e^{-L}>0,
  \qquad C=\sum_jA_j^\dagger A_j .
 \]
 There are ordered charges and complexes with $r=2$, with metrics at which
 the phase potential increases along the flow.
 \end{theorem}
 
-The number $\frac\pi3$ is $\pi$ times the constant of
+The number $\frac\pi2(\sqrt2-1)$ is $\pi$ times the constant of
 Theorem~\ref{thm:introD}(i). The rate of the potential is a sum of three
 terms, one for each of $V$, $W$ (degree zero) and $U$ (degree one); the first
 two are nonnegative for elementary reasons, and the third is controlled by
